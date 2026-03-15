@@ -18,6 +18,7 @@ import lombok.NoArgsConstructor;
 public class CartDTO {
 
 	private Long id;
+	private Long itemId;
 	private ItemBoard itemBoard;
 	private Member member;
 	
