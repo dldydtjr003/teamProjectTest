@@ -4,11 +4,11 @@ import java.util.Map;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.honey.dto.CartDTO;
-import com.honey.dto.ItemBoardDTO;
 import com.honey.service.CartService;
 import com.honey.service.ItemBoardService;
 import com.honey.service.MemberService;
@@ -32,8 +32,10 @@ public class CartController {
 	}
 	
 	@PostMapping("/")
-	public Map<String, Long> register(CartDTO cartDTO){
+	public Map<String, Long> register(@RequestBody CartDTO cartDTO){
 		Long id = cartService.register(cartDTO);
 		return Map.of("id", id);
 	}
+	
+	
 }
